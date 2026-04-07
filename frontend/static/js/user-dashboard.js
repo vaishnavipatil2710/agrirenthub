@@ -12,7 +12,7 @@ function loadEquipment() {
     if (!tbody) return;
 
     // Use absolute URL to prevent 404s
-    fetch("http://127.0.0.1:8000/api/equipment/available/")
+    fetch("/api/equipment/available/")
         .then(res => {
             if (!res.ok) throw new Error("Failed to fetch equipment");
             return res.json();
