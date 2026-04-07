@@ -1,0 +1,65 @@
+.manage-page {
+    padding: 30px;
+    background: #f5f7fa;
+    min-height: 100vh;
+}
+
+.manage-page h2 {
+    margin-bottom: 5px;
+}
+
+.welcome-text {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    margin: 15px 0;
+}
+
+.total-count {
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.equipment-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.equipment-table th,
+.equipment-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    vertical-align: top;
+}
+
+.equipment-table th {
+    background: #f1f1f1;
+}
+
+.equipment-table img {
+    width: 80px;
+    border-radius: 4px;
+}
+
+.status-available {
+    color: red;
+    font-weight: bold;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.action-btn button {
+    padding: 6px;
+    font-size: 12px;
+}

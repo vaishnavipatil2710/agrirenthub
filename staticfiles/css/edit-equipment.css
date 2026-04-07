@@ -1,0 +1,132 @@
+/* =========================
+   COMMON CONTAINER
+========================= */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+.page-title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #2c3e50;
+}
+
+/* =========================
+   FORM CARD
+========================= */
+.form-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+.form-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Button Colors */
+.green {
+    background-color: #1e8449;
+    color: white;
+}
+
+.green:hover {
+    background-color: #196f3d;
+}
+
+.blue {
+    background-color: #2980b9;
+    color: white;
+}
+
+.blue:hover {
+    background-color: #21618c;
+}
+
+.gray {
+    background-color: #7f8c8d;
+    color: white;
+}
+
+.gray:hover {
+    background-color: #626567;
+}
+
+/* =========================
+   BUTTON GROUP
+========================= */
+.btn-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+/* =========================
+   NAVBAR (Vendor)
+========================= */
+.navbar {
+    background-color: #2c3e50;
+    padding: 15px 25px;
+    color: white;
+}
+
+.nav-left {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

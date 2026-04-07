@@ -1,0 +1,84 @@
+.container {
+    padding: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.booking-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.2s;
+    border-top: 6px solid #ccc;
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-card:hover { transform: translateY(-5px); }
+
+/* Status specific styling */
+.card-pending { border-top-color: #ffc107; }
+.card-approved { border-top-color: #28a745; }
+
+.card-content { padding: 20px; flex-grow: 1; }
+
+.status-label {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.label-pending { background: #fff3cd; color: #856404; }
+.label-approved { background: #d4edda; color: #155724; }
+
+.booking-details p {
+    margin: 10px 0;
+    font-size: 0.95rem;
+    color: #444;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-pay {
+    display: block;
+    width: 100%;
+    background: #28a745;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.btn-pay:hover { background: #218838; }
+
+.wait-msg {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+}
