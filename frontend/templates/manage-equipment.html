@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Equipment | AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/manage-equipment.css' %}">
+</head>
+
+<body>
+{% csrf_token %} <nav class="navbar">
+    <div class="nav-left">AgriRent Hub</div>
+    <div class="nav-right">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/vendor-dashboard/">Vendor Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<main class="manage-page">
+    <h2>Manage Your Equipment</h2>
+    <p class="welcome-text" id="welcomeText"></p>
+
+    <button class="btn green add-btn" onclick="location.href='/add-equipment/'">
+        + Add New Equipment
+    </button>
+
+    <p class="total-count">Total Equipment: <span id="totalCount">0</span></p>
+
+    <table class="equipment-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price / Day</th>
+                <th>Image</th>
+                <th>Available Qty</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="equipmentBody">
+            </tbody>
+    </table>
+</main>
+
+<script src="{% static 'js/common.js' %}"></script>
+<script src="{% static 'js/manage-equipment.js' %}"></script>
+
+</body>
+</html>

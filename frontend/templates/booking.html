@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Equipment | AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">AgriRent Hub</div>
+    <div class="nav-right">
+        <a href="/user-dashboard/">Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main class="booking-page">
+    <h2 class="page-title">Book Equipment</h2>
+
+    <div class="booking-card">
+        <h3 id="eqName">Loading...</h3>
+        <p id="eqDesc"></p>
+
+        <p><b>Price per hour:</b> ₹<span id="priceHour">0.00</span></p>
+        <p><b>Price per day:</b> ₹<span id="priceDay">0.00</span></p>
+        <p><b>Available Quantity:</b> <span id="quantity">0</span></p>
+
+        <img id="equipmentImage"
+             src=""
+             alt="Equipment Image"
+             style="max-width:100%; border-radius:8px; margin:15px 0;">
+
+        <!-- ================= FORM ================= -->
+        <!-- ✅ FORM SUBMISSION FULLY BLOCKED -->
+        <form class="booking-form" id="bookingForm" onsubmit="return false;">
+            {% csrf_token %}
+
+            <label>Booking Type</label>
+            <select id="bookingType">
+                <option value="HOURLY">Hourly</option>
+                <option value="DAILY">Daily</option>
+            </select>
+
+            <label>Start Date</label>
+            <input type="date" id="startDate" required>
+
+            <label>Start Time</label>
+            <input type="time" id="startTime">
+
+            <label>End Date</label>
+            <input type="date" id="endDate" required>
+
+            <label>End Time</label>
+            <input type="time" id="endTime">
+
+            <label>Total Amount (₹)</label>
+            <input type="text"
+                   id="totalAmount"
+                   readonly
+                   placeholder="Calculated automatically">
+
+            <div class="btn-group">
+                <!-- ✅ BUTTON WILL ONLY RUN JS -->
+                <button type="button"
+                        class="btn green"
+                        onclick="confirmBooking(event)">
+                    Send Booking Request
+                </button>
+
+                <button type="button"
+                        class="btn gray"
+                        onclick="history.back()">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<!-- ================= JS ================= -->
+<script src="{% static 'js/booking.js' %}"></script>
+
+</body>
+</html>

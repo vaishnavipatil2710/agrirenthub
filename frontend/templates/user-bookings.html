@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - AgriRent Hub</title>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/user-bookings.css' %}">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">AgriRent Hub</div>
+    <div class="nav-right">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/user-bookings/" class="active">My Bookings</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+    <header class="page-header">
+        <h1>My Equipment Requests</h1>
+        <p>Track your requests and proceed to payment once confirmed by the vendor.</p>
+    </header>
+
+    <div id="bookingsGrid" class="bookings-grid">
+        <div class="loader-placeholder">Loading your requests...</div>
+    </div>
+</main>
+
+<script src="{% static 'js/common.js' %}"></script>
+<script src="{% static 'js/user-bookings.js' %}"></script>
+</body>
+</html>

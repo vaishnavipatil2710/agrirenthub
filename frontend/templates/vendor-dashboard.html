@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vendor Dashboard - AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'css/common.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/vendor-dashboard.css' %}" />
+  </head>
+  <body class="vendor-bg">
+    
+    <h1 class="vendor-title">Vendor Dashboard</h1>
+    <div class="vendor-container">
+      <div class="vendor-card">
+        <span>Manage Products</span>
+        <a href="/manage-equipment/" class="btn blue">Manage</a>
+      </div>
+      <div class="vendor-card">
+        <span>Manage Bookings</span>
+        <a href="/vendor-bookings/" class="btn blue">View</a>
+      </div>
+      <div class="vendor-card">
+        <span>Logout</span>
+        <button class="btn red" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/vendor-dashboard.js' %}"></script>
+  </body>
+</html>

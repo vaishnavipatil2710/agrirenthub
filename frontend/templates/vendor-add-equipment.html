@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Equipment | AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor-add-equipment.css' %}">
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="nav-left">AgriRent Hub (Vendor)</div>
+    <div class="nav-right">
+        <a href="/">Home</a>
+        <a href="/vendor-dashboard/">Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<main class="add-equipment-page">
+    <h2>Add New Equipment</h2>
+
+    <!-- 🔥 NO onsubmit -->
+    <form class="equipment-form"
+          id="addEquipmentForm"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label for="name">Equipment Name</label>
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="e.g. Mahindra Tractor 575"
+               required>
+
+        <label for="description">Description</label>
+        <textarea id="description"
+                  name="description"
+                  placeholder="Provide details..."
+                  required></textarea>
+
+        <label for="price_per_day">Price Per Day (₹)</label>
+        <input type="number"
+               id="price_per_day"
+               name="price_per_day"
+               placeholder="0.00"
+               required>
+
+        <div id="fileInputGroup">
+            <label for="imageFile">Upload Equipment Image</label>
+            <input type="file"
+                   id="imageFile"
+                   name="image"
+                   accept="image/*"
+                   required>
+        </div>
+
+        <label for="availability">Current Availability</label>
+        <select id="availability" name="availability">
+            <option value="true">Available Now</option>
+            <option value="false">Not Available</option>
+        </select>
+
+        <!-- 🔥 IMPORTANT CHANGE -->
+        <button type="button"
+                class="btn green"
+                onclick="saveEquipment(event)">
+            Add Equipment
+        </button>
+
+        <p id="msg" style="margin-top: 15px; font-weight: bold;"></p>
+    </form>
+</main>
+
+<script src="{% static 'js/vendor-add-equipment.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* NAVBAR */
+.navbar {
+    height: 55px;
+    background: #2f3b45;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.nav-left {
+    font-weight: bold;
+}
+
+.nav-right a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* BUTTONS */
+.get-started-btn,
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+.green { background: #2e7d32; }
+.blue  { background: #1976d2; }
+.red   { background: #d32f2f; }
+
+.btn.disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}

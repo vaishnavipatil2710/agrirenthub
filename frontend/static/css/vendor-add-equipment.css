@@ -1,0 +1,28 @@
+.add-equipment-page {
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.equipment-form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.equipment-form label {
+    display: block;
+    margin-top: 10px;
+}
+
+.equipment-form input,
+.equipment-form textarea,
+.equipment-form select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+#msg {
+    margin-top: 15px;
+    font-weight: bold;
+}

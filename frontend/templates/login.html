@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+<header>
+    <nav class="navbar">
+        <div class="nav-left">AgriRent Hub</div>
+        <div class="nav-right">
+            <a href="/">Home</a>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/register/">Register</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="login-container">
+        <div class="login-card">
+            <h2>Login</h2>
+
+            <!-- ✅ FIXED FORM -->
+            <form id="loginForm" onsubmit="loginUser(event);">
+                {% csrf_token %}
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <select id="role" name="role" required
+                        style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; background-color: white;">
+                        <option value="" disabled selected>Select Login Role</option>
+                        <option value="FARMER">Farmer (User)</option>
+                        <option value="VENDOR">Equipment Owner (Vendor)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <input type="text"
+                           id="mobile"
+                           name="mobile"
+                           placeholder="Mobile Number"
+                           maxlength="10"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <input type="text"
+                           id="aadhaar"
+                           name="aadhaar"
+                           placeholder="Aadhaar Number (Password)"
+                           maxlength="12"
+                           required>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+                <p id="msg" style="margin-top: 15px; font-weight: bold;"></p>
+            </form>
+
+            <p style="margin-top: 20px;">
+                Don't have an account?
+                <a href="/register/">Register here</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    © 2026 AgriRent Hub
+</footer>
+
+<script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>

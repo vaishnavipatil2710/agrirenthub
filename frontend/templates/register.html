@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-left">AgriRent Hub</div>
+        <div class="nav-right">
+            <a href="/">Home</a>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/login/">Login</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="register-container">
+        <div class="register-card">
+            <h2>Register for AgriRent Hub!</h2>
+
+            <form id="registrationForm" onsubmit="event.preventDefault(); registerUser();">
+                {% csrf_token %}
+                
+                <input type="text" id="name" name="name" placeholder="Full Name" required>
+                
+                <input type="text" id="address" name="address" placeholder="Address" required>
+                
+                <input type="text" id="aadhaar" name="aadhaar" placeholder="Aadhaar Number" 
+                       onkeypress="return allowOnlyDigits(event, 12, this)" 
+                       oninput="sanitizeInput(this, 12)" inputmode="numeric" maxlength="12" required>
+
+                <input type="text" id="mobile" name="mobile" placeholder="Mobile Number" 
+                       onkeypress="return allowOnlyDigits(event, 10, this)" 
+                       oninput="sanitizeInput(this, 10)" inputmode="numeric" maxlength="10" required>
+
+                <label for="role">Register as:</label>
+                <select id="role" name="role">
+                    <option value="FARMER">User (Farmer)</option>
+                    <option value="VENDOR">Vendor (Owner)</option>
+                </select>
+
+                <button type="submit">Register</button>
+                
+                <p id="msg" style="margin-top: 10px; font-weight: bold;"></p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    © 2026 AgriRent Hub | All rights reserved
+</footer>
+
+<script src="{% static 'js/register.js' %}"></script>
+</body>
+</html>

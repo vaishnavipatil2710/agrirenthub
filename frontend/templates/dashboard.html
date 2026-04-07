@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriRent Hub - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+<nav class="navbar">
+    <div class="nav-left">AgriRent Hub</div>
+    <div class="nav-right">
+        <a href="/">Home</a>
+    </div>
+</nav>
+
+<div class="dashboard-content">
+
+    <h1>Welcome to AgriRent Hub..!!</h1>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Register</h3>
+            <p>Join us</p>
+            <a href="/register/" class="btn green">Sign Up</a>
+        </div>
+
+        <div class="card">
+            <h3>Login</h3>
+            <p>Access your account.</p>
+            <a href="/login/" class="btn blue">Login</a>
+        </div>
+
+        <div class="card">
+            <h3>Vendor Login</h3>
+            <p>Manage users, equipment.</p>
+            <a href="/login/?role=VENDOR" class="btn red">Vendor Login</a>
+        </div>
+
+        <div class="card">
+            <h3>Equipment List</h3>
+            <p>Show equipment.</p>
+            <a href="/user-dashboard/" class="btn red">Equipment</a>
+        </div>
+
+        <div class="card">
+             <h3>Soil Analysis</h3>
+            <p>Check soil health.</p>
+            <a href="/soil-analysis/" class="btn green">Analyze Soil</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard - AgriRent Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Common & Page CSS -->
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
+    <link rel="stylesheet" href="{% static 'css/user-dashboard.css' %}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">AgriRent Hub</div>
+    <div class="nav-right">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/user-bookings/">My Bookings</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="container">
+    <h2 class="title">Available Equipment</h2>
+
+    <div class="table-wrapper">
+        <!-- No Data Message -->
+        <p id="noDataMsg" class="no-data-msg" style="display:none;">
+            No equipment available right now. Please check later.
+        </p>
+
+        <!-- Equipment Table -->
+        <table class="equipment-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price / Day</th>
+                    <th>Available Qty</th>
+                    <th>Vendor Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <!-- ✅ THIS ID IS REQUIRED BY JS -->
+            <tbody id="equipmentBody">
+                <!-- Dynamic rows inserted by user-dashboard.js -->
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="{% static 'js/common.js' %}"></script>
+<script src="{% static 'js/user-dashboard.js' %}"></script>
+
+<!-- ✅ THIS WAS THE MISSING PART -->
+<script>
+    document.addEventListener("DOMContentLoaded", loadEquipment);
+</script>
+
+</body>
+</html>
