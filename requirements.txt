@@ -6,3 +6,4 @@ pillow
 python-dotenv
 djangorestframework
 django-cors-headers
+django-extensions
